@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. For the production version: `npm run build`, then `npm start`.
+Open http://localhost:3000. For the production version: `npm run build`, then `npm start`. The build writes the finished site to `out`.
 
 ## Change the content
 
@@ -34,6 +34,11 @@ To show prices, add `price: '₹...'` to a dish in the same file.
 2. List them under `photos` in `src/config/site.ts`.
 
 The gallery stays hidden until the first photo is listed.
+
+## Deploy
+
+`netlify.toml` holds the settings. Connect the repository in Netlify and it builds the site and publishes `out`.
+To deploy by hand, run `npm run build` and drag the `out` folder onto Netlify, not `.next`.
 
 ## Before going live
 
