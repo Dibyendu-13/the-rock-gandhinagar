@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-basalt: #14191a;
+  --color-slate: #232b2b;
+  --color-limestone: #cfccc2;
+  --color-chalk: #e6e4dc;
+  --color-turmeric: #dc9420;
+  --color-chilli: #8f2b14;
+  --font-display: 'Faculty Glyphic', Georgia, serif;
+  --font-sans: 'Anek Latin Variable', system-ui, sans-serif;
+  --ease-stone: cubic-bezier(0.7, 0, 0.15, 1);
+}
+
+@layer base {
+  html { background: var(--color-basalt); -webkit-text-size-adjust: 100%; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-stopped { overflow: hidden; }
+  body { font-family: var(--font-sans); font-size: 1.125rem; line-height: 1.5; color: var(--color-chalk); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 0.98; letter-spacing: -0.025em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-turmeric); color: var(--color-basalt); }
+  :focus-visible { outline: 2px solid var(--color-turmeric); outline-offset: 4px; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@layer components {
+  .wrap { padding-inline: clamp(1.25rem, 4.5vw, 5rem); }
+  .t-xl { font-size: clamp(2.9rem, 8.2vw, 8.5rem); }
+  .t-lg { font-size: clamp(2.3rem, 5vw, 5.2rem); }
+  .t-md { font-size: clamp(1.5rem, 2.3vw, 2.3rem); line-height: 1.16; letter-spacing: -0.012em; }
+  .lede { font-size: clamp(1.2rem, 1.5vw, 1.5rem); line-height: 1.42; }
+
+  /* Buttons are cut like dressed stone: two corners knocked off. */
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0.55rem 1.7rem 0.45rem; font-weight: 560; font-size: 1.0625rem; clip-path: polygon(0 0, calc(100% - 0.8rem) 0, 100% 0.8rem, 100% 100%, 0.8rem 100%, 0 calc(100% - 0.8rem)); transition: background-color 0.3s, color 0.3s; }
+  .btn-turmeric { background: var(--color-turmeric); color: var(--color-basalt); }
+  .btn-turmeric:hover { background: var(--color-chalk); }
+  .btn-dark { background: var(--color-basalt); color: var(--color-chalk); }
+  .btn-dark:hover { background: var(--color-chilli); }
+  .btn:focus-visible { outline-offset: -5px; outline-color: currentColor; }
+
+  .link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.28em; transition: text-decoration-color 0.3s; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); }
+  .link:hover { text-decoration-color: currentColor; }
+
+  /* Quarry-cut edges, used where one section breaks against the next. */
+  .cut-top { clip-path: polygon(0 3.2vw, 9% 1.1vw, 17% 2vw, 31% 0.2vw, 38% 1.5vw, 52% 0.7vw, 61% 2.6vw, 74% 1vw, 83% 2.3vw, 93% 0.3vw, 100% 1.6vw, 100% 100%, 0 100%); margin-top: -3.2vw; }
+  .cut-right { clip-path: polygon(0 0, 97% 0, 100% 13%, 96.5% 27%, 98.6% 41%, 95.5% 58%, 99% 72%, 97% 88%, 99% 100%, 0 100%); }
+
+  .field { width: 100%; background: transparent; border: 0; border-bottom: 1.5px solid color-mix(in srgb, var(--color-basalt) 45%, transparent); padding: 0.6rem 0 0.5rem; font-size: 1.25rem; color: var(--color-basalt); border-radius: 0; min-height: 3.1rem; }
+  .field:focus { outline: none; border-color: var(--color-basalt); box-shadow: 0 1.5px 0 var(--color-basalt); }
+  .field::placeholder { color: color-mix(in srgb, var(--color-basalt) 62%, transparent); }
+  .chip { min-height: 2.9rem; padding: 0.45rem 1.05rem 0.35rem; background: color-mix(in srgb, var(--color-basalt) 9%, transparent); color: var(--color-basalt); font-weight: 500; transition: background-color 0.25s, color 0.25s; }
+  .chip:hover { background: color-mix(in srgb, var(--color-basalt) 18%, transparent); }
+  .chip[aria-pressed='true'], .chip[aria-checked='true'] { background: var(--color-basalt); color: var(--color-chalk); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
